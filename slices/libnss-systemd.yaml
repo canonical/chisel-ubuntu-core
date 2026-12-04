@@ -1,0 +1,23 @@
+package: libnss-systemd
+
+essential:
+  libnss-systemd_copyright:
+
+slices:
+  libs:
+    # NSS module backing the `systemd` passwd/group/shadow source. Links
+    # libsystemd0 for the userdb client.
+    essential:
+      libc6_libs:
+      libsystemd0_libs:
+    contents:
+      /usr/lib/*-linux-*/libnss_systemd.so.2:
+
+  copyright:
+    contents:
+      /usr/share/doc/libnss-systemd/copyright:
+
+  changelog:
+    contents:
+      /usr/share/doc/libnss-systemd/changelog.Debian.gz:
+      /usr/share/doc/libnss-systemd/NEWS.Debian.gz:

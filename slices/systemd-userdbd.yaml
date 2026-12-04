@@ -1,0 +1,47 @@
+package: systemd-userdbd
+
+essential:
+  systemd-userdbd_copyright:
+
+slices:
+  bins:
+    essential:
+      libc6_libs:
+      libsystemd-shared_libs:
+    contents:
+      /usr/bin/userdbctl:
+
+  config:
+    contents:
+      /etc/ssh/sshd_config.d/20-systemd-userdb.conf:
+      /usr/lib/systemd/sshd_config.d/20-systemd-userdb.conf:
+      /usr/lib/tmpfiles.d/20-systemd-userdb.conf:
+
+  services:
+    essential:
+      libc6_libs:
+      libnss-systemd_libs:
+      libsystemd-shared_libs:
+      systemd_services:
+      systemd-userdbd_bins:
+      systemd-userdbd_config:
+    contents:
+      /usr/lib/systemd/system/systemd-userdb-load-credentials.service:
+      /usr/lib/systemd/system/systemd-userdbd.service:
+      /usr/lib/systemd/system/systemd-userdbd.socket:
+      /usr/lib/systemd/systemd-userdbd:
+      /usr/lib/systemd/systemd-userwork:
+
+  # Alias for callers selecting the full runtime; socket activation is separate.
+  standard:
+    essential:
+      systemd-userdbd_services:
+
+  copyright:
+    contents:
+      /usr/share/doc/systemd-userdbd/copyright:
+
+  changelog:
+    contents:
+      /usr/share/doc/systemd-userdbd/changelog.Debian.gz:
+      /usr/share/doc/systemd-userdbd/NEWS.Debian.gz:
