@@ -5,8 +5,6 @@ essential:
 
 slices:
   libs:
-    # NSS module backing the `systemd` passwd/group/shadow source. Statically
-    # links systemd's libs, so only glibc is needed at runtime.
     essential:
       libc6_libs:
     contents:
