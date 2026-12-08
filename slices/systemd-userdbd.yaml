@@ -11,11 +11,10 @@ slices:
     contents:
       /usr/bin/userdbctl:
 
-  config:
+  sshconfig:
     contents:
       /etc/ssh/sshd_config.d/20-systemd-userdb.conf:
       /usr/lib/systemd/sshd_config.d/20-systemd-userdb.conf:
-      /usr/lib/tmpfiles.d/20-systemd-userdb.conf:
 
   services:
     essential:
@@ -24,7 +23,6 @@ slices:
       libsystemd-shared_libs:
       systemd_services:
       systemd-userdbd_bins:
-      systemd-userdbd_config:
     contents:
       /usr/lib/systemd/system/systemd-userdb-load-credentials.service:
       /usr/lib/systemd/system/systemd-userdbd.service:
