@@ -5,11 +5,10 @@ essential:
 
 slices:
   libs:
-    # NSS module backing the `systemd` passwd/group/shadow source. Links
-    # libsystemd0 for the userdb client.
+    # NSS module backing the `systemd` passwd/group/shadow source. Statically
+    # links systemd's libs, so only glibc is needed at runtime.
     essential:
       libc6_libs:
-      libsystemd0_libs:
     contents:
       /usr/lib/*-linux-*/libnss_systemd.so.2:
 
