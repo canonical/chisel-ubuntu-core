@@ -1,0 +1,20 @@
+package: libnss-systemd
+
+essential:
+  libnss-systemd_copyright:
+
+slices:
+  libs:
+    essential:
+      libc6_libs:
+    contents:
+      /usr/lib/*-linux-*/libnss_systemd.so.2:
+
+  copyright:
+    contents:
+      /usr/share/doc/libnss-systemd/copyright:
+
+  changelog:
+    contents:
+      /usr/share/doc/libnss-systemd/changelog.Debian.gz:
+      /usr/share/doc/libnss-systemd/NEWS.Debian.gz:
