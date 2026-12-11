@@ -35,7 +35,7 @@ slices:
     contents:
       /usr/share/accountsservice/user-templates/administrator:
       /usr/share/accountsservice/user-templates/standard:
-      /usr/share/language-tools/**:
+      /usr/share/language-tools/:
 
   copyright:
     contents:
