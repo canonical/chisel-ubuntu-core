@@ -9,6 +9,8 @@ slices:
       libc6_libs:
       libglib2.0-0t64_libs:
       libpolkit-gobject-1-0_libs:
+      accountsservice_polkit:
+      accountsservice_user-templates:
     contents:
       /usr/libexec/accounts-daemon:
 
@@ -16,7 +18,6 @@ slices:
     essential:
       accountsservice_daemon:
       accountsservice_dbus:
-      systemd_services:
     contents:
       /usr/lib/systemd/system/accounts-daemon.service:
 
@@ -31,10 +32,16 @@ slices:
     contents:
       /usr/share/polkit-1/actions/org.freedesktop.accounts.policy:
 
-  data:
+  user-templates:
     contents:
       /usr/share/accountsservice/user-templates/administrator:
       /usr/share/accountsservice/user-templates/standard:
+
+  language-tools:
+    essential:
+      perl-base_bins:
+      perl-base_modules:
+    contents:
       /usr/share/language-tools/:
 
   copyright:
