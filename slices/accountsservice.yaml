@@ -1,0 +1,53 @@
+package: accountsservice
+
+essential:
+  accountsservice_copyright:
+
+slices:
+  daemon:
+    essential:
+      libc6_libs:
+      libglib2.0-0t64_libs:
+      libpolkit-gobject-1-0_libs:
+      accountsservice_polkit:
+      accountsservice_user-templates:
+    contents:
+      /usr/libexec/accounts-daemon:
+
+  services:
+    essential:
+      accountsservice_daemon:
+      accountsservice_dbus:
+    contents:
+      /usr/lib/systemd/system/accounts-daemon.service:
+
+  dbus:
+    contents:
+      /usr/share/dbus-1/interfaces/org.freedesktop.Accounts.User.xml:
+      /usr/share/dbus-1/interfaces/org.freedesktop.Accounts.xml:
+      /usr/share/dbus-1/system-services/org.freedesktop.Accounts.service:
+      /usr/share/dbus-1/system.d/org.freedesktop.Accounts.conf:
+
+  polkit:
+    contents:
+      /usr/share/polkit-1/actions/org.freedesktop.accounts.policy:
+
+  user-templates:
+    contents:
+      /usr/share/accountsservice/user-templates/administrator:
+      /usr/share/accountsservice/user-templates/standard:
+
+  language-tools:
+    essential:
+      perl-base_bins:
+      perl-base_modules:
+    contents:
+      /usr/share/language-tools/:
+
+  copyright:
+    contents:
+      /usr/share/doc/accountsservice/copyright:
+
+  changelog:
+    contents:
+      /usr/share/doc/accountsservice/changelog.Debian.gz:
